@@ -22,3 +22,5 @@ public/story
 public/evac
 # Personal car photos, footage and song stay local
 public/car
+# Health event footage stays local
+public/health
