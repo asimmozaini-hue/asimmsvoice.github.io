@@ -27,7 +27,7 @@ export const RemotionRoot = () => (
       width={1080}
       height={1920}
       fps={30}
-      durationInFrames={2910}
+      durationInFrames={2858}
     />
     <Composition
       id="CarMG7"

@@ -14,8 +14,8 @@ const LogoBugInner = () => {
   const frame = useCurrentFrame();
   return (
     <Img
-      src={staticFile('health/logo.png')}
-      style={{position: 'absolute', left: 60, top: 70, width: 120, opacity: interpolate(frame, [0, 15], [0, 0.95], clamp), filter: 'drop-shadow(0 2px 10px rgba(0,0,0,0.45))'}}
+      src={staticFile('health/logo-new.png')}
+      style={{position: 'absolute', left: 50, top: 60, width: 150, opacity: interpolate(frame, [0, 15], [0, 0.95], clamp), filter: 'drop-shadow(0 2px 10px rgba(0,0,0,0.45))'}}
     />
   );
 };
