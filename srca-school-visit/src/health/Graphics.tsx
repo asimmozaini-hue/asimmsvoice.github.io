@@ -44,13 +44,13 @@ const OpeningInner = ({kicker, line1, line2, date}: {readonly kicker: string; re
   });
   return (
     <div style={{position: 'absolute', inset: 0, opacity: interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], clamp)}}>
-      <div style={{position: 'absolute', inset: 0, background: `linear-gradient(180deg, ${DEEP}e6 0%, ${NAVY}cc 50%, ${DEEP}f0 100%)`}} />
+      <div style={{position: 'absolute', inset: 0, background: `linear-gradient(180deg, ${DEEP}99 0%, ${NAVY}b3 50%, ${DEEP}e0 100%)`}} />
       <Chevrons frame={frame} />
-      <div dir="rtl" lang="ar" style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', color: '#fff', fontFamily: arabicFont}}>
+      <div dir="rtl" lang="ar" style={{position: 'absolute', left: 0, right: 0, top: 580, textAlign: 'center', color: '#fff', fontFamily: arabicFont}}>
         <Img src={staticFile('health/logo.png')} style={{width: 150, ...rise(0, 30)}} />
         <div style={{fontWeight: 700, fontSize: 48, marginTop: 30, ...rise(6)}}>{kicker}</div>
-        <div style={{fontWeight: 900, fontSize: 170, lineHeight: 1.15, marginTop: 30, ...rise(14, 80)}}>{line1}</div>
-        <div style={{fontWeight: 900, fontSize: 170, lineHeight: 1.15, color: SKY, textShadow: `0 0 40px ${SKY}55`, ...rise(22, 80)}}>{line2}</div>
+        <div style={{fontWeight: 900, fontSize: 140, lineHeight: 1.2, marginTop: 30, ...rise(14, 80)}}>{line1}</div>
+        <div style={{fontWeight: 900, fontSize: 140, lineHeight: 1.2, color: SKY, textShadow: `0 0 40px ${SKY}55`, ...rise(22, 80)}}>{line2}</div>
         <div style={{width: interpolate(frame, [32, 52], [0, 460], {...clamp, easing: ease}), height: 6, borderRadius: 3, backgroundColor: SKY, margin: '40px auto 34px', boxShadow: `0 0 18px ${SKY}`}} />
         <div style={{fontWeight: 700, fontSize: 52, ...rise(40, 30)}}>{date}</div>
       </div>
@@ -136,7 +136,7 @@ const SectionInner = ({title, sub}: {readonly title: string; readonly sub: strin
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 900, background: `linear-gradient(180deg, ${DEEP}cc 0%, ${DEEP}55 55%, transparent 100%)`}} />
       <div dir="rtl" lang="ar" style={{position: 'absolute', left: 80, right: 80, top: 300, textAlign: 'center', color: '#fff', fontFamily: arabicFont}}>
         <div style={{width: interpolate(frame, [0, 16], [0, 200], {...clamp, easing: ease}), height: 6, borderRadius: 3, backgroundColor: SKY, margin: '0 auto 30px'}} />
-        <div style={{fontWeight: 900, fontSize: 104, lineHeight: 1.2, opacity: interpolate(frame, [4, 14], [0, 1], clamp), translate: `0px ${interpolate(frame, [4, 22], [40, 0], {...clamp, easing: ease})}px`}}>{title}</div>
+        <div style={{fontWeight: 900, fontSize: 92, lineHeight: 1.25, opacity: interpolate(frame, [4, 14], [0, 1], clamp), translate: `0px ${interpolate(frame, [4, 22], [40, 0], {...clamp, easing: ease})}px`}}>{title}</div>
         {sub ? <div style={{fontWeight: 700, fontSize: 50, color: SKY, marginTop: 14, opacity: interpolate(frame, [12, 22], [0, 1], clamp)}}>{sub}</div> : null}
       </div>
     </div>
