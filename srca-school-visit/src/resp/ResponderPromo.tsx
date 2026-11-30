@@ -18,6 +18,17 @@ const VO: [number, number, number][] = [
 // Section changes in the animation: each gets a light sweep, a whoosh and a small push.
 const CUTS = [4.0, 7.0, 15.0, 23.0, 27.0, 31.0];
 const EMERGENCY: [number, number] = [11.0, 14.4];
+// App notification tones, one on each card that slides onto the lock screen (onsets measured from the animation).
+const NOTIFS: [number, string][] = [
+  [0.7, 'n2'],
+  [1.1, 'n3'],
+  [1.5, 'n4'],
+  [1.9, 'n1'],
+  [2.3, 'n2'],
+  [2.7, 'n3'],
+  [3.1, 'n4'],
+  [3.5, 'n1'],
+];
 
 // The source animation with a slow camera drift, punch-ins at each change and a shake on the alert.
 const Picture = ({src}: {readonly src: string}) => {
@@ -143,8 +154,8 @@ export const ResponderPromo = ({src}: {readonly src: string}) => {
       ))}
       <Audio name="Music" src={staticFile('resp/music.mp3')} volume={(fr) => interpolate(fr, keys, vals, clamp)} />
       <Audio name="Siren" src={staticFile('resp/siren.mp3')} from={f(10.8)} trimBefore={f(3.0)} durationInFrames={f(3.8)} volume={(fr) => interpolate(fr, [0, 10, f(3.0), f(3.8)], [0, 0.32, 0.32, 0], clamp)} />
-      {[0.4, 1.2, 2.0, 2.8].map((t, i) => (
-        <Audio key={`p${i}`} name={`Ping ${i + 1}`} src={staticFile('resp/sfx/ping.mp3')} from={f(t)} volume={0.35} />
+      {NOTIFS.map(([t, sound], i) => (
+        <Audio key={`n${i}`} name={`Notification ${i + 1}`} src={staticFile(`resp/notif/${sound}.wav`)} from={f(t)} volume={0.5} />
       ))}
       <Audio name="Buzz" src={staticFile('resp/sfx/buzz.mp3')} from={f(11.0)} volume={0.5} />
       {CUTS.map((c) => (
