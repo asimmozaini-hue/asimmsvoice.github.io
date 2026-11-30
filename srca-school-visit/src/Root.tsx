@@ -8,6 +8,7 @@ import {PulseFilm} from './pulse/PulseFilm';
 import {EvacFilm} from './evac/EvacFilm';
 import {CarFilm} from './car/CarFilm';
 import {HealthFilm} from './health/HealthFilm';
+import {ResponderPromo} from './resp/ResponderPromo';
 import {StationCaption} from './StationCaption';
 
 // 71s of scenes minus six 15-frame transitions.
@@ -20,6 +21,24 @@ export const RemotionRoot = () => (
       height={1920}
       fps={30}
       durationInFrames={2040}
+    />
+    <Composition
+      id="ResponderVertical"
+      component={ResponderPromo}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={1230}
+      defaultProps={{src: 'resp/portrait.mp4'}}
+    />
+    <Composition
+      id="ResponderLandscape"
+      component={ResponderPromo}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={1230}
+      defaultProps={{src: 'resp/landscape.mp4'}}
     />
     <Composition
       id="HealthEvent"

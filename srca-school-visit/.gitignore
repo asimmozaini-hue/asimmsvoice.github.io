@@ -24,3 +24,5 @@ public/evac
 public/car
 # Health event footage stays local
 public/health
+# Responder app promo sources stay local
+public/resp
