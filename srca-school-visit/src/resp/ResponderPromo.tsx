@@ -1,5 +1,5 @@
 import {Audio, Video} from '@remotion/media';
-import {AbsoluteFill, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const f = (s: number) => Math.round(s * 30);
@@ -12,12 +12,15 @@ const VO: [number, number, number][] = [
   [15.0, 9.12, 15.7],
   [23.0, 15.7, 19.08],
   [27.0, 19.08, 23.32],
-  [31.8, 23.32, 26.34],
-  [36.0, 26.34, 28.96],
+  [31.8, 23.32, 26.22],
+  [35.6, 26.45, 28.96],
 ];
 // Section changes in the animation: each gets a light sweep, a whoosh and a small push.
 const CUTS = [4.0, 7.0, 15.0, 23.0, 27.0, 31.0];
 const EMERGENCY: [number, number] = [11.0, 14.4];
+// Three ambulance stills over "قبل وصول الإسعاف" (voice at 19.9-21.6), ending before the 23s change.
+const AMB_AT = 19.8;
+const AMB_LEN = 1.05;
 
 // The source animation with a slow camera drift, punch-ins at each change and a shake on the alert.
 const Picture = ({src}: {readonly src: string}) => {
@@ -80,6 +83,42 @@ const Sweep = () => {
   );
 };
 
+// The authority's ambulance under "قبل وصول الإسعاف": a punch-in still with red/blue light-bar glow at the edges.
+const AMBULANCE: [string, string][] = [
+  ['resp/amb1.jpg', '58% 50%'],
+  ['resp/amb2.jpg', '55% 50%'],
+  ['resp/amb3.jpg', '50% 55%'],
+];
+const AmbulanceShot = ({src, focus}: {readonly src: string; readonly focus: string}) => {
+  const frame = useCurrentFrame();
+  const {durationInFrames, fps} = useVideoConfig();
+  const red = Math.sin((frame / fps) * Math.PI * 2 * 3) > 0;
+  return (
+    <AbsoluteFill style={{backgroundColor: '#000', overflow: 'hidden'}}>
+      <Img
+        src={staticFile(src)}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: focus,
+          scale: String(interpolate(frame, [0, 6, durationInFrames], [1.22, 1.08, 1.0], {...clamp, easing: Easing.out(Easing.cubic)})),
+          filter: `blur(${interpolate(frame, [0, 4], [10, 0], clamp)}px) contrast(1.08) saturate(1.12)`,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background: red
+            ? 'radial-gradient(ellipse at 0% 50%, rgba(255,20,40,0.45) 0%, rgba(255,20,40,0) 45%)'
+            : 'radial-gradient(ellipse at 100% 50%, rgba(40,90,255,0.45) 0%, rgba(40,90,255,0) 45%)',
+          mixBlendMode: 'screen',
+        }}
+      />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,10,30,0.55) 100%)'}} />
+    </AbsoluteFill>
+  );
+};
+
 const Flash = ({peak}: {readonly peak: number}) => {
   const frame = useCurrentFrame();
   return <AbsoluteFill style={{backgroundColor: '#fff', opacity: interpolate(frame, [0, 6], [peak, 0], clamp)}} />;
@@ -114,7 +153,11 @@ export const ResponderPromo = ({src}: {readonly src: string}) => {
     pts.push([f(at - 0.3), 0.55], [f(at), 0.2], [f(at + b - a), 0.2], [f(at + b - a + 0.3), 0.55]);
   });
   pts.push([durationInFrames - 45, 0.55], [durationInFrames - 1, 0]);
-  const curve = pts.filter((p, i) => i === 0 || p[0] > pts[i - 1][0]);
+  // Keep the music down through the short gap between the last two phrases.
+  const gapA = f(31.8 + 26.22 - 23.32);
+  const gapB = f(35.6);
+  const kept = pts.filter((p) => !(p[0] > gapA && p[0] < gapB));
+  const curve = kept.filter((p, i) => i === 0 || p[0] > kept[i - 1][0]);
   const keys = curve.map((p) => p[0]);
   const vals = curve.map((p) => p[1]);
   return (
@@ -135,11 +178,16 @@ export const ResponderPromo = ({src}: {readonly src: string}) => {
           <Flash peak={0.4} />
         </Sequence>
       ))}
+      {AMBULANCE.map(([src, focus], i) => (
+        <Sequence key={src} name={`Ambulance ${i + 1}`} from={f(AMB_AT + i * AMB_LEN)} durationInFrames={f(AMB_LEN)}>
+          <AmbulanceShot src={src} focus={focus} />
+        </Sequence>
+      ))}
       <Sequence name="Fade out" from={durationInFrames - 12}>
         <FadeOut />
       </Sequence>
       {VO.map(([at, a, b], i) => (
-        <Audio key={i} name={`VO ${i + 1}`} src={staticFile('resp/vo.wav')} from={f(at)} trimBefore={f(a)} durationInFrames={f(b - a) + 4} volume={1.1} />
+        <Audio key={i} name={`VO ${i + 1}`} src={staticFile('resp/vo.wav')} from={f(at)} trimBefore={f(a)} durationInFrames={f(b - a)} volume={1.1} />
       ))}
       <Audio name="Music" src={staticFile('resp/music.mp3')} volume={(fr) => interpolate(fr, keys, vals, clamp)} />
       <Audio name="Siren" src={staticFile('resp/siren.mp3')} from={f(10.8)} trimBefore={f(3.0)} durationInFrames={f(3.8)} volume={(fr) => interpolate(fr, [0, 10, f(3.0), f(3.8)], [0, 0.32, 0.32, 0], clamp)} />
@@ -149,6 +197,10 @@ export const ResponderPromo = ({src}: {readonly src: string}) => {
       <Audio name="Buzz" src={staticFile('resp/sfx/buzz.mp3')} from={f(11.0)} volume={0.5} />
       {CUTS.map((c) => (
         <Audio key={`w${c}`} name={`Whoosh ${c}`} src={staticFile('resp/sfx/whoosh.mp3')} from={f(c - 0.35)} volume={0.4} />
+      ))}
+      <Audio name="Siren 2" src={staticFile('resp/siren.mp3')} from={f(AMB_AT)} trimBefore={f(6.0)} durationInFrames={f(AMB_LEN * 3)} volume={(fr) => interpolate(fr, [0, 6, f(AMB_LEN * 3) - 12, f(AMB_LEN * 3)], [0, 0.22, 0.22, 0], clamp)} />
+      {[0, 1, 2].map((i) => (
+        <Audio key={`aw${i}`} name={`Ambulance whoosh ${i + 1}`} src={staticFile('resp/sfx/whoosh.mp3')} from={f(AMB_AT + i * AMB_LEN - 0.3)} volume={0.35} />
       ))}
       {[14.4, 23.0, 31.0].map((c) => (
         <Audio key={`h${c}`} name={`Hit ${c}`} src={staticFile('resp/sfx/hit.mp3')} from={f(c)} volume={0.6} />
