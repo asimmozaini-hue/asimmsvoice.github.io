@@ -9,85 +9,84 @@ export const VolFilm = () => {
     <>
       <AbsoluteFill style={{backgroundColor: '#0B1D3F'}} />
       <Track name="Shots">
-        <Shot name="V_017" src="vol/clips/V_017.mp4" from={0} durationInFrames={210} trim={0.00} rate={1.00} motion="push" />
+        <Shot name="V_017" src="vol/clips/V_017.mp4" from={0} durationInFrames={210} trim={0.00} rate={1.00} motion="push" zoom={1.32} originX={1} originY={1} />
         <Shot name="R_069" src="vol/clips/R_069.mp4" from={210} durationInFrames={150} trim={2.04} rate={1.00} motion="drift" />
-        <Shot name="R_028" src="vol/clips/R_028.mp4" from={360} durationInFrames={151} trim={0.05} rate={0.66} motion="pull" />
+        <Shot name="R_027" src="vol/clips/R_027.mp4" from={360} durationInFrames={151} trim={0.05} rate={0.53} motion="pull" />
         <Shot name="R_079" src="vol/clips/R_079.mp4" from={511} durationInFrames={150} trim={2.72} rate={1.00} motion="push" />
-        <Shot name="R_096" src="vol/clips/R_096.mp4" from={661} durationInFrames={151} trim={0.65} rate={1.00} motion="drift" />
-        <Shot name="R_097" src="vol/clips/R_097.mp4" from={812} durationInFrames={150} trim={0.05} rate={0.62} motion="pull" />
-        <Shot name="R_044" src="vol/clips/R_044.mp4" from={962} durationInFrames={151} trim={0.05} rate={0.35} motion="push" />
-        <Shot name="R_085" src="vol/clips/R_085.mp4" from={1113} durationInFrames={150} trim={1.62} rate={1.00} motion="drift" />
-        <Shot name="R_084" src="vol/clips/R_084.mp4" from={1263} durationInFrames={151} trim={5.50} rate={1.00} motion="pull" />
-        <Shot name="R_030" src="vol/clips/R_030.mp4" from={1414} durationInFrames={160} trim={0.50} rate={1.00} motion="push" />
-        <Shot name="R_115" src="vol/clips/R_115.mp4" from={1574} durationInFrames={159} trim={3.63} rate={1.00} motion="drift" />
-        <Shot name="R_055" src="vol/clips/R_055.mp4" from={1733} durationInFrames={80} trim={0.05} rate={0.88} motion="pull" />
-        <Shot name="R_056" src="vol/clips/R_056.mp4" from={1813} durationInFrames={80} trim={0.73} rate={1.00} motion="push" />
-        <Shot name="R_034" src="vol/clips/R_034.mp4" from={1893} durationInFrames={80} trim={0.15} rate={1.00} motion="drift" />
-        <Shot name="R_087" src="vol/clips/R_087.mp4" from={1973} durationInFrames={210} trim={0.00} rate={0.18} motion="pull" />
-        <Shot name="R_016" src="vol/clips/R_016.mp4" from={2183} durationInFrames={96} trim={1.27} rate={1.00} motion="push" />
-        <Shot name="R_098" src="vol/clips/R_098.mp4" from={2279} durationInFrames={96} trim={2.22} rate={1.00} motion="drift" />
+        <Shot name="R_097" src="vol/clips/R_097.mp4" from={661} durationInFrames={151} trim={0.05} rate={0.62} motion="drift" />
+        <Shot name="R_085" src="vol/clips/R_085.mp4" from={812} durationInFrames={150} trim={1.62} rate={1.00} motion="pull" />
+        <Shot name="R_009" src="vol/clips/R_009.mp4" from={962} durationInFrames={151} trim={0.05} rate={0.95} motion="push" />
+        <Shot name="R_020" src="vol/clips/R_020.mp4" from={1113} durationInFrames={150} trim={4.12} rate={1.00} motion="drift" />
+        <Shot name="R_045" src="vol/clips/R_045.mp4" from={1263} durationInFrames={151} trim={0.57} rate={1.00} motion="pull" />
+        <Shot name="R_034" src="vol/clips/R_034.mp4" from={1414} durationInFrames={160} trim={0.05} rate={0.54} motion="push" />
+        <Shot name="R_048" src="vol/clips/R_048.mp4" from={1574} durationInFrames={159} trim={0.17} rate={1.00} motion="drift" />
+        <Shot name="R_056" src="vol/clips/R_056.mp4" from={1733} durationInFrames={80} trim={0.73} rate={1.00} motion="pull" />
+        <Shot name="R_051" src="vol/clips/R_051.mp4" from={1813} durationInFrames={80} trim={0.94} rate={1.00} motion="push" />
+        <Shot name="R_068" src="vol/clips/R_068.mp4" from={1893} durationInFrames={80} trim={1.48} rate={1.00} motion="drift" />
+        <Shot name="R_087" src="vol/clips/R_087.mp4" from={1973} durationInFrames={210} trim={0.05} rate={0.18} motion="pull" />
+        <Shot name="R_078" src="vol/clips/R_078.mp4" from={2183} durationInFrames={96} trim={1.05} rate={1.00} motion="push" />
+        <Shot name="R_113" src="vol/clips/R_113.mp4" from={2279} durationInFrames={96} trim={1.63} rate={1.00} motion="drift" />
         <Shot name="R_091" src="vol/clips/R_091.mp4" from={2375} durationInFrames={96} trim={3.08} rate={1.00} motion="pull" />
         <Shot name="R_092" src="vol/clips/R_092.mp4" from={2471} durationInFrames={96} trim={4.38} rate={1.00} motion="push" />
         <Shot name="R_099" src="vol/clips/R_099.mp4" from={2567} durationInFrames={96} trim={0.40} rate={1.00} motion="drift" />
         <Shot name="R_031" src="vol/clips/R_031.mp4" from={2663} durationInFrames={118} trim={0.05} rate={0.75} motion="pull" />
-        <Shot name="R_053" src="vol/clips/R_053.mp4" from={2781} durationInFrames={118} trim={0.24} rate={1.00} motion="push" />
-        <Shot name="R_045" src="vol/clips/R_045.mp4" from={2899} durationInFrames={118} trim={1.12} rate={1.00} motion="drift" />
-        <Shot name="R_104" src="vol/clips/R_104.mp4" from={3017} durationInFrames={260} trim={2.00} rate={1.00} motion="pull" />
+        <Shot name="R_032" src="vol/clips/R_032.mp4" from={2781} durationInFrames={118} trim={0.80} rate={1.00} motion="push" />
+        <Shot name="R_044" src="vol/clips/R_044.mp4" from={2899} durationInFrames={118} trim={0.05} rate={0.45} motion="drift" />
+        <Shot name="R_104" src="vol/clips/R_104.mp4" from={3017} durationInFrames={260} trim={8.63} rate={1.00} motion="pull" />
         <Shot name="R_060" src="vol/clips/R_060.mp4" from={3232} durationInFrames={97} trim={3.38} rate={1.00} motion="push" />
         <Shot name="R_061" src="vol/clips/R_061.mp4" from={3329} durationInFrames={98} trim={0.05} rate={0.73} motion="drift" />
         <Shot name="R_062" src="vol/clips/R_062.mp4" from={3427} durationInFrames={97} trim={0.05} rate={0.59} motion="pull" />
         <Shot name="R_066" src="vol/clips/R_066.mp4" from={3524} durationInFrames={98} trim={0.05} rate={0.91} motion="push" />
         <Shot name="R_021" src="vol/clips/R_021.mp4" from={3622} durationInFrames={84} trim={0.05} rate={0.71} motion="drift" />
         <Shot name="R_022" src="vol/clips/R_022.mp4" from={3706} durationInFrames={84} trim={2.26} rate={1.00} motion="pull" />
-        <Shot name="R_024" src="vol/clips/R_024.mp4" from={3790} durationInFrames={84} trim={3.25} rate={1.00} motion="push" />
-        <Shot name="R_025" src="vol/clips/R_025.mp4" from={3874} durationInFrames={84} trim={0.79} rate={1.00} motion="drift" />
-        <Shot name="R_017" src="vol/clips/R_017.mp4" from={3958} durationInFrames={81} trim={4.64} rate={1.00} motion="pull" />
-        <Shot name="R_018" src="vol/clips/R_018.mp4" from={4039} durationInFrames={81} trim={1.70} rate={1.00} motion="push" />
-        <Shot name="R_063" src="vol/clips/R_063.mp4" from={4120} durationInFrames={82} trim={6.05} rate={1.00} motion="drift" />
-        <Shot name="R_012" src="vol/clips/R_012.mp4" from={4202} durationInFrames={81} trim={1.60} rate={1.00} motion="pull" />
-        <Shot name="R_036" src="vol/clips/R_036.mp4" from={4283} durationInFrames={81} trim={6.00} rate={1.00} motion="push" />
+        <Shot name="R_023" src="vol/clips/R_023.mp4" from={3790} durationInFrames={84} trim={3.75} rate={1.00} motion="push" />
+        <Shot name="R_024" src="vol/clips/R_024.mp4" from={3874} durationInFrames={84} trim={3.25} rate={1.00} motion="drift" />
+        <Shot name="R_018" src="vol/clips/R_018.mp4" from={3958} durationInFrames={81} trim={1.70} rate={1.00} motion="pull" />
+        <Shot name="R_013" src="vol/clips/R_013.mp4" from={4039} durationInFrames={81} trim={0.97} rate={1.00} motion="push" />
+        <Shot name="R_036" src="vol/clips/R_036.mp4" from={4120} durationInFrames={82} trim={5.98} rate={1.00} motion="drift" />
+        <Shot name="R_037" src="vol/clips/R_037.mp4" from={4202} durationInFrames={81} trim={0.35} rate={1.00} motion="pull" />
+        <Shot name="R_046" src="vol/clips/R_046.mp4" from={4283} durationInFrames={81} trim={2.27} rate={1.00} motion="push" />
         <Shot name="V_012" src="vol/clips/V_012.mp4" from={4364} durationInFrames={91} trim={0.50} rate={1.00} motion="drift" />
         <Shot name="V_011" src="vol/clips/V_011.mp4" from={4455} durationInFrames={91} trim={1.60} rate={1.00} motion="pull" />
-        <Shot name="R_046" src="vol/clips/R_046.mp4" from={4546} durationInFrames={91} trim={2.10} rate={1.00} motion="push" />
-        <Shot name="R_042" src="vol/clips/R_042.mp4" from={4637} durationInFrames={90} trim={0.52} rate={1.00} motion="drift" />
-        <Shot name="R_041" src="vol/clips/R_041.mp4" from={4727} durationInFrames={139} trim={0.10} rate={1.00} motion="pull" />
-        <Shot name="V_016" src="vol/clips/V_016.mp4" from={4866} durationInFrames={139} trim={4.40} rate={1.00} motion="push" />
-        <Shot name="V_002" src="vol/clips/V_002.mp4" from={5005} durationInFrames={94} trim={0.91} rate={1.00} motion="drift" />
-        <Shot name="R_040" src="vol/clips/R_040.mp4" from={5099} durationInFrames={94} trim={0.75} rate={1.00} motion="pull" />
-        <Shot name="V_023" src="vol/clips/V_023.mp4" from={5193} durationInFrames={93} trim={10.90} rate={1.00} motion="push" />
-        <Shot name="V_025" src="vol/clips/V_025.mp4" from={5286} durationInFrames={94} trim={11.00} rate={1.00} motion="drift" />
-        <Shot name="R_037" src="vol/clips/R_037.mp4" from={5380} durationInFrames={94} trim={0.13} rate={1.00} motion="pull" />
-        <Shot name="V_018" src="vol/clips/V_018.mp4" from={5474} durationInFrames={93} trim={0.43} rate={1.00} motion="push" />
-        <Shot name="R_019" src="vol/clips/R_019.mp4" from={5567} durationInFrames={110} trim={5.53} rate={1.00} motion="drift" />
-        <Shot name="R_110" src="vol/clips/R_110.mp4" from={5677} durationInFrames={109} trim={0.05} rate={0.89} motion="pull" />
-        <Shot name="R_073" src="vol/clips/R_073.mp4" from={5786} durationInFrames={109} trim={5.80} rate={1.00} motion="push" />
-        <Shot name="R_081" src="vol/clips/R_081.mp4" from={5895} durationInFrames={140} trim={3.00} rate={1.00} motion="drift" />
+        <Shot name="R_052" src="vol/clips/R_052.mp4" from={4546} durationInFrames={91} trim={0.55} rate={1.00} motion="push" />
+        <Shot name="R_001" src="vol/clips/R_001.mp4" from={4637} durationInFrames={90} trim={4.05} rate={1.00} motion="drift" />
+        <Shot name="R_002" src="vol/clips/R_002.mp4" from={4727} durationInFrames={139} trim={3.41} rate={1.00} motion="pull" />
+        <Shot name="R_041" src="vol/clips/R_041.mp4" from={4866} durationInFrames={139} trim={0.10} rate={1.00} motion="push" />
+        <Shot name="V_022" src="vol/clips/V_022.mp4" from={5005} durationInFrames={94} trim={0.05} rate={0.64} motion="drift" />
+        <Shot name="V_026" src="vol/clips/V_026.mp4" from={5099} durationInFrames={94} trim={0.05} rate={0.23} motion="pull" />
+        <Shot name="R_040" src="vol/clips/R_040.mp4" from={5193} durationInFrames={93} trim={0.77} rate={1.00} motion="push" />
+        <Shot name="R_035" src="vol/clips/R_035.mp4" from={5286} durationInFrames={94} trim={0.05} rate={0.99} motion="drift" />
+        <Shot name="R_074" src="vol/clips/R_074.mp4" from={5380} durationInFrames={94} trim={1.78} rate={1.00} motion="pull" />
+        <Shot name="R_019" src="vol/clips/R_019.mp4" from={5474} durationInFrames={93} trim={5.82} rate={1.00} motion="push" />
+        <Shot name="R_110" src="vol/clips/R_110.mp4" from={5567} durationInFrames={110} trim={0.05} rate={0.88} motion="drift" />
+        <Shot name="R_107" src="vol/clips/R_107.mp4" from={5677} durationInFrames={109} trim={0.05} rate={0.76} motion="pull" />
+        <Shot name="R_058" src="vol/clips/R_058.mp4" from={5786} durationInFrames={109} trim={5.25} rate={1.00} motion="push" />
+        <Shot name="R_082" src="vol/clips/R_082.mp4" from={5895} durationInFrames={140} trim={13.60} rate={1.00} motion="drift" />
         <Shot name="R_011" src="vol/clips/R_011.mp4" from={6035} durationInFrames={107} trim={4.57} rate={1.00} motion="pull" />
         <Shot name="R_100" src="vol/clips/R_100.mp4" from={6142} durationInFrames={108} trim={0.77} rate={1.00} motion="push" />
-        <Shot name="R_113" src="vol/clips/R_113.mp4" from={6250} durationInFrames={108} trim={1.43} rate={1.00} motion="drift" />
-        <Shot name="V_024" src="vol/clips/V_024.mp4" from={6358} durationInFrames={107} trim={16.23} rate={1.00} motion="pull" />
-        <Shot name="R_090" src="vol/clips/R_090.mp4" from={6465} durationInFrames={108} trim={15.92} rate={1.00} motion="push" />
+        <Shot name="R_101" src="vol/clips/R_101.mp4" from={6250} durationInFrames={108} trim={0.38} rate={1.00} motion="drift" />
+        <Shot name="R_109" src="vol/clips/R_109.mp4" from={6358} durationInFrames={107} trim={6.18} rate={1.00} motion="pull" />
+        <Shot name="R_111" src="vol/clips/R_111.mp4" from={6465} durationInFrames={108} trim={2.03} rate={1.00} motion="push" />
         <Shot name="R_029" src="vol/clips/R_029.mp4" from={6573} durationInFrames={120} trim={0.05} rate={0.80} motion="drift" />
-        <Shot name="R_048" src="vol/clips/R_048.mp4" from={6693} durationInFrames={346} trim={0.05} rate={0.48} motion="pull" />
-        <Shot name="R_083" src="vol/clips/R_083.mp4" from={7039} durationInFrames={346} trim={0.05} rate={0.42} motion="push" />
-        <Shot name="R_108" src="vol/clips/R_108.mp4" from={7385} durationInFrames={347} trim={0.05} rate={0.84} motion="drift" />
-        <Shot name="R_058" src="vol/clips/R_058.mp4" from={7732} durationInFrames={238} trim={3.10} rate={1.00} motion="pull" />
-        <Shot name="R_088" src="vol/clips/R_088.mp4" from={7970} durationInFrames={239} trim={0.05} rate={0.38} motion="push" />
-        <Shot name="R_095" src="vol/clips/R_095.mp4" from={8209} durationInFrames={239} trim={0.05} rate={0.25} motion="drift" />
-        <Shot name="R_107" src="vol/clips/R_107.mp4" from={8448} durationInFrames={238} trim={0.05} rate={0.35} motion="pull" />
-        <Shot name="R_078" src="vol/clips/R_078.mp4" from={8686} durationInFrames={239} trim={0.05} rate={0.65} motion="push" />
-        <Shot name="R_094" src="vol/clips/R_094.mp4" from={8925} durationInFrames={185} trim={10.75} rate={1.00} motion="drift" />
-        <Shot name="R_106" src="vol/clips/R_106.mp4" from={9110} durationInFrames={185} trim={10.85} rate={1.00} motion="pull" />
-        <Shot name="R_027" src="vol/clips/R_027.mp4" from={9295} durationInFrames={184} trim={0.05} rate={0.43} motion="push" />
-        <Shot name="R_103" src="vol/clips/R_103.mp4" from={9479} durationInFrames={185} trim={12.43} rate={1.00} motion="drift" />
-        <Shot name="R_059" src="vol/clips/R_059.mp4" from={9664} durationInFrames={185} trim={8.00} rate={1.00} motion="pull" />
-        <Shot name="R_057" src="vol/clips/R_057.mp4" from={9849} durationInFrames={185} trim={0.05} rate={0.39} motion="push" />
-        <Shot name="R_086" src="vol/clips/R_086.mp4" from={10034} durationInFrames={311} trim={5.00} rate={1.00} motion="drift" />
-        <Shot name="R_082" src="vol/clips/R_082.mp4" from={10345} durationInFrames={312} trim={10.00} rate={1.00} motion="pull" />
-        <Shot name="R_076" src="vol/clips/R_076.mp4" from={10657} durationInFrames={311} trim={0.05} rate={0.29} motion="push" />
-        <Shot name="R_008" src="vol/clips/R_008.mp4" from={10968} durationInFrames={312} trim={0.05} rate={0.62} motion="drift" />
+        <Shot name="R_080" src="vol/clips/R_080.mp4" from={6693} durationInFrames={346} trim={0.05} rate={0.96} motion="pull" />
+        <Shot name="R_093" src="vol/clips/R_093.mp4" from={7039} durationInFrames={346} trim={1.45} rate={1.00} motion="push" />
+        <Shot name="R_089" src="vol/clips/R_089.mp4" from={7385} durationInFrames={347} trim={6.28} rate={1.00} motion="drift" />
+        <Shot name="R_004" src="vol/clips/R_004.mp4" from={7732} durationInFrames={238} trim={0.05} rate={0.60} motion="pull" />
+        <Shot name="R_007" src="vol/clips/R_007.mp4" from={7970} durationInFrames={239} trim={1.23} rate={1.00} motion="push" />
+        <Shot name="R_030" src="vol/clips/R_030.mp4" from={8209} durationInFrames={239} trim={0.05} rate={0.82} motion="drift" />
+        <Shot name="R_088" src="vol/clips/R_088.mp4" from={8448} durationInFrames={238} trim={0.05} rate={0.38} motion="pull" />
+        <Shot name="R_114" src="vol/clips/R_114.mp4" from={8686} durationInFrames={239} trim={0.05} rate={0.46} motion="push" />
+        <Shot name="R_103" src="vol/clips/R_103.mp4" from={8925} durationInFrames={185} trim={12.43} rate={1.00} motion="drift" />
+        <Shot name="R_057" src="vol/clips/R_057.mp4" from={9110} durationInFrames={185} trim={0.05} rate={0.39} motion="pull" />
+        <Shot name="R_059" src="vol/clips/R_059.mp4" from={9295} durationInFrames={184} trim={9.73} rate={1.00} motion="push" />
+        <Shot name="R_106" src="vol/clips/R_106.mp4" from={9479} durationInFrames={185} trim={10.85} rate={1.00} motion="drift" />
+        <Shot name="R_008" src="vol/clips/R_008.mp4" from={9664} durationInFrames={185} trim={0.20} rate={1.00} motion="pull" />
+        <Shot name="R_014" src="vol/clips/R_014.mp4" from={9849} durationInFrames={185} trim={0.35} rate={1.00} motion="push" />
+        <Shot name="R_102" src="vol/clips/R_102.mp4" from={10034} durationInFrames={314} trim={0.05} rate={0.54} motion="drift" />
+        <Shot name="R_028" src="vol/clips/R_028.mp4" from={10348} durationInFrames={315} trim={0.05} rate={0.31} motion="pull" />
+        <Shot name="R_086" src="vol/clips/R_086.mp4" from={10663} durationInFrames={314} trim={4.95} rate={1.00} motion="push" />
+        <Shot name="R_076" src="vol/clips/R_076.mp4" from={10977} durationInFrames={315} trim={0.05} rate={0.29} motion="drift" />
       </Track>
-      <LogoBug name="Logo" from={1733} durationInFrames={9547} />
       <PulseLine name="Pulse title" opacity={1} from={1414} durationInFrames={48} />
       <TitleCard name="Title" title="كُنّا هناك" sub="حصاد التطوّع ٢٠٢٦" from={1450} durationInFrames={168} />
       <PulseLine name="Pulse harvest" opacity={1} from={6573} durationInFrames={54} />
@@ -102,23 +101,24 @@ export const VolFilm = () => {
         <Stat name="عدد المستفيدين" label="عدد المستفيدين" value={50705} unit="مستفيدًا" period="إحصاءات عام ٢٠٢٦ · فرع منطقة المدينة المنورة" countFrames={56} from={8422} durationInFrames={175} />
         <Stat name="القيمة الاقتصادية للجهود التطوعية" label="القيمة الاقتصادية للجهود التطوعية" value={27672105} unit="ريال" period="إحصاءات عام ٢٠٢٦ · فرع منطقة المدينة المنورة" countFrames={95} from={8597} durationInFrames={427} />
       </Track>
-      <PulseLine name="Pulse end" opacity={0.55} from={11262} durationInFrames={48} />
-      <EndCard name="End card" l1="كُنّا هناك" l2="حصاد التطوّع ٢٠٢٦" l3="هيئة الهلال الأحمر السعودي بمنطقة المدينة المنوّرة" from={11280} durationInFrames={156} />
-      <Audio name="Narration" src={staticFile('vol/vo.mp3')} from={120} durationInFrames={11013} volume={1.15} />
-      <Audio name="Last line" src={staticFile('vol/vo.mp3')} from={11169} trimBefore={11013} durationInFrames={99} volume={1.15} />
+      <PulseLine name="Pulse end" opacity={0.55} from={11274} durationInFrames={48} />
+      <EndCard name="End card" l1="كُنّا هناك" l2="حصاد التطوّع ٢٠٢٦" l3="هيئة الهلال الأحمر السعودي بمنطقة المدينة المنوّرة" from={11292} durationInFrames={156} />
+      <Audio name="Narration" src={staticFile('vol/vo.mp3')} from={120} durationInFrames={11024} volume={1.15} />
+      <Audio name="Last line" src={staticFile('vol/vo.mp3')} from={11180} trimBefore={11024} durationInFrames={101} volume={1.15} />
       {/* music level shared by every section */}
-      <Audio name="Music 1" src={staticFile('vol/music.mp3')} from={45} trimBefore={0} durationInFrames={1440} volume={(f) => interpolate(f, [0, 1, 1379, 1440], [1, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * interpolate(f + 45, [0, 150, 3000, 3017, 3156, 3195, 3270, 3348, 6570, 6693, 9000, 10020, 10200, 10920, 11157], [0.3, 0.24, 0.24, 0.11, 0.11, 0.24, 0.24, 0.28, 0.28, 0.34, 0.34, 0.3, 0.14, 0.08, 0.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
-      <Audio name="Music 2" src={staticFile('vol/music.mp3')} from={1425} trimBefore={60} durationInFrames={1380} volume={(f) => interpolate(f, [0, 60, 1319, 1380], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * interpolate(f + 1425, [0, 150, 3000, 3017, 3156, 3195, 3270, 3348, 6570, 6693, 9000, 10020, 10200, 10920, 11157], [0.3, 0.24, 0.24, 0.11, 0.11, 0.24, 0.24, 0.28, 0.28, 0.34, 0.34, 0.3, 0.14, 0.08, 0.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
-      <Audio name="Music 3" src={staticFile('vol/music.mp3')} from={2745} trimBefore={900} durationInFrames={540} volume={(f) => interpolate(f, [0, 60, 479, 540], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * interpolate(f + 2745, [0, 150, 3000, 3017, 3156, 3195, 3270, 3348, 6570, 6693, 9000, 10020, 10200, 10920, 11157], [0.3, 0.24, 0.24, 0.11, 0.11, 0.24, 0.24, 0.28, 0.28, 0.34, 0.34, 0.3, 0.14, 0.08, 0.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
-      <Audio name="Music 4" src={staticFile('vol/music.mp3')} from={3225} trimBefore={1440} durationInFrames={2880} volume={(f) => interpolate(f, [0, 60, 2819, 2880], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * interpolate(f + 3225, [0, 150, 3000, 3017, 3156, 3195, 3270, 3348, 6570, 6693, 9000, 10020, 10200, 10920, 11157], [0.3, 0.24, 0.24, 0.11, 0.11, 0.24, 0.24, 0.28, 0.28, 0.34, 0.34, 0.3, 0.14, 0.08, 0.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
-      <Audio name="Music 5" src={staticFile('vol/music.mp3')} from={6045} trimBefore={4380} durationInFrames={2820} volume={(f) => interpolate(f, [0, 60, 2759, 2820], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * interpolate(f + 6045, [0, 150, 3000, 3017, 3156, 3195, 3270, 3348, 6570, 6693, 9000, 10020, 10200, 10920, 11157], [0.3, 0.24, 0.24, 0.11, 0.11, 0.24, 0.24, 0.28, 0.28, 0.34, 0.34, 0.3, 0.14, 0.08, 0.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
-      <Audio name="Music 6" src={staticFile('vol/music.mp3')} from={8805} trimBefore={1740} durationInFrames={1980} volume={(f) => interpolate(f, [0, 60, 1919, 1980], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * interpolate(f + 8805, [0, 150, 3000, 3017, 3156, 3195, 3270, 3348, 6570, 6693, 9000, 10020, 10200, 10920, 11157], [0.3, 0.24, 0.24, 0.11, 0.11, 0.24, 0.24, 0.28, 0.28, 0.34, 0.34, 0.3, 0.14, 0.08, 0.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
-      <Audio name="Music 7" src={staticFile('vol/music.mp3')} from={10725} trimBefore={7140} durationInFrames={408} volume={(f) => interpolate(f, [0, 60, 377, 408], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * interpolate(f + 10725, [0, 150, 3000, 3017, 3156, 3195, 3270, 3348, 6570, 6693, 9000, 10020, 10200, 10920, 11157], [0.3, 0.24, 0.24, 0.11, 0.11, 0.24, 0.24, 0.28, 0.28, 0.34, 0.34, 0.3, 0.14, 0.08, 0.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+      <Audio name="Music 1" src={staticFile('vol/music.mp3')} from={45} trimBefore={0} durationInFrames={1440} volume={(f) => interpolate(f, [0, 1, 1379, 1440], [1, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * interpolate(f + 45, [0, 150, 3000, 3017, 3156, 3195, 3270, 3348, 6570, 6693, 9000, 10020, 10200, 10920, 11168], [0.3, 0.24, 0.24, 0.11, 0.11, 0.24, 0.24, 0.28, 0.28, 0.34, 0.34, 0.3, 0.14, 0.08, 0.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+      <Audio name="Music 2" src={staticFile('vol/music.mp3')} from={1425} trimBefore={60} durationInFrames={1380} volume={(f) => interpolate(f, [0, 60, 1319, 1380], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * interpolate(f + 1425, [0, 150, 3000, 3017, 3156, 3195, 3270, 3348, 6570, 6693, 9000, 10020, 10200, 10920, 11168], [0.3, 0.24, 0.24, 0.11, 0.11, 0.24, 0.24, 0.28, 0.28, 0.34, 0.34, 0.3, 0.14, 0.08, 0.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+      <Audio name="Music 3" src={staticFile('vol/music.mp3')} from={2745} trimBefore={900} durationInFrames={540} volume={(f) => interpolate(f, [0, 60, 479, 540], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * interpolate(f + 2745, [0, 150, 3000, 3017, 3156, 3195, 3270, 3348, 6570, 6693, 9000, 10020, 10200, 10920, 11168], [0.3, 0.24, 0.24, 0.11, 0.11, 0.24, 0.24, 0.28, 0.28, 0.34, 0.34, 0.3, 0.14, 0.08, 0.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+      <Audio name="Music 4" src={staticFile('vol/music.mp3')} from={3225} trimBefore={1440} durationInFrames={2880} volume={(f) => interpolate(f, [0, 60, 2819, 2880], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * interpolate(f + 3225, [0, 150, 3000, 3017, 3156, 3195, 3270, 3348, 6570, 6693, 9000, 10020, 10200, 10920, 11168], [0.3, 0.24, 0.24, 0.11, 0.11, 0.24, 0.24, 0.28, 0.28, 0.34, 0.34, 0.3, 0.14, 0.08, 0.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+      <Audio name="Music 5" src={staticFile('vol/music.mp3')} from={6045} trimBefore={4380} durationInFrames={2820} volume={(f) => interpolate(f, [0, 60, 2759, 2820], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * interpolate(f + 6045, [0, 150, 3000, 3017, 3156, 3195, 3270, 3348, 6570, 6693, 9000, 10020, 10200, 10920, 11168], [0.3, 0.24, 0.24, 0.11, 0.11, 0.24, 0.24, 0.28, 0.28, 0.34, 0.34, 0.3, 0.14, 0.08, 0.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+      <Audio name="Music 6" src={staticFile('vol/music.mp3')} from={8805} trimBefore={1740} durationInFrames={1980} volume={(f) => interpolate(f, [0, 60, 1919, 1980], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * interpolate(f + 8805, [0, 150, 3000, 3017, 3156, 3195, 3270, 3348, 6570, 6693, 9000, 10020, 10200, 10920, 11168], [0.3, 0.24, 0.24, 0.11, 0.11, 0.24, 0.24, 0.28, 0.28, 0.34, 0.34, 0.3, 0.14, 0.08, 0.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+      <Audio name="Music 7" src={staticFile('vol/music.mp3')} from={10725} trimBefore={7140} durationInFrames={408} volume={(f) => interpolate(f, [0, 60, 377, 408], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * interpolate(f + 10725, [0, 150, 3000, 3017, 3156, 3195, 3270, 3348, 6570, 6693, 9000, 10020, 10200, 10920, 11168], [0.3, 0.24, 0.24, 0.11, 0.11, 0.24, 0.24, 0.28, 0.28, 0.34, 0.34, 0.3, 0.14, 0.08, 0.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
       <Audio name="Mosque ambience" src={staticFile('vol/clips/V_017.mp4')} durationInFrames={210} volume={(f) => interpolate(f, [0, 10, 126, 210], [0, 0.9, 0.9, 0.12], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
       <Audio name="Event lead-in" src={staticFile('vol/clips/R_060.mp4')} from={3187} durationInFrames={135} volume={(f) => interpolate(f, [0, 20, 90, 135], [0, 0.45, 0.45, 0.1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
       <Audio name="Heartbeat 1" src={staticFile('vol/heartbeat.mp3')} from={1414} volume={0.55} />
       <Audio name="Heartbeat 2" src={staticFile('vol/heartbeat.mp3')} from={6573} volume={0.55} />
-      <Audio name="Heartbeat 3" src={staticFile('vol/heartbeat.mp3')} from={11262} volume={0.4} />
+      <Audio name="Heartbeat 3" src={staticFile('vol/heartbeat.mp3')} from={11274} volume={0.4} />
+      <LogoBug name="Logo" from={0} durationInFrames={11448} />
     </>
   );
 };
