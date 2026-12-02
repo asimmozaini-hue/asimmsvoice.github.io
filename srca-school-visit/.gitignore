@@ -26,3 +26,5 @@ public/car
 public/health
 # Responder app promo sources stay local
 public/resp
+# Volunteering film sources stay local
+public/vol

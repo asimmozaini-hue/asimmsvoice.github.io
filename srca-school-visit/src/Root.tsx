@@ -9,6 +9,7 @@ import {EvacFilm} from './evac/EvacFilm';
 import {CarFilm} from './car/CarFilm';
 import {HealthFilm} from './health/HealthFilm';
 import {ResponderPromo} from './resp/ResponderPromo';
+import {VolFilm} from './vol/VolFilm';
 import {StationCaption} from './StationCaption';
 
 // 71s of scenes minus six 15-frame transitions.
@@ -21,6 +22,14 @@ export const RemotionRoot = () => (
       height={1920}
       fps={30}
       durationInFrames={2040}
+    />
+    <Composition
+      id="KunnaHunak"
+      component={VolFilm}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={11436}
     />
     <Composition
       id="ResponderVertical"

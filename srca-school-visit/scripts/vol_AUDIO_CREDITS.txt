@@ -1,0 +1,7 @@
+«كُنّا هناك | حصاد التطوّع ٢٠٢٦» — audio sources
+
+Narration: «كُنّا هناك» voice-over supplied by the branch (vo.mp3).
+Music: original score composed for this film with scripts/compose_vol.py (synthesized piano and strings).
+       No third-party music is used; no licence restrictions.
+Heartbeat: synthesized with scripts/make_heartbeat_soft.py. No third-party sound.
+Natural sound: from the branch's own rushes (V_017 mosque ambience, R_060 event lead-in).
