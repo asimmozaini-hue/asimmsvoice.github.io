@@ -1,8 +1,9 @@
 import {Easing, Img, Interactive, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {loadFont} from '@remotion/google-fonts/IBMPlexSansArabic';
+import {loadFont} from '@remotion/fonts';
 
-// Frutiger LT Arabic is not available here; IBM Plex Sans Arabic is the closest humanist Arabic sans.
-export const {fontFamily: arabic} = loadFont('normal', {weights: ['300', '500', '700'], subsets: ['arabic', 'latin']});
+// The authority's typeface, Frutiger LT Arabic 55 Roman (supplied by the branch). Weights above 400 are synthesized.
+export const arabic = 'Frutiger LT Arabic';
+loadFont({family: arabic, url: staticFile('vol/frutiger.ttf'), weight: '400'});
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const NAVY = '#0B1D3F';

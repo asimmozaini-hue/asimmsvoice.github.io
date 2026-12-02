@@ -47,18 +47,18 @@ SECTIONS = [
     (v(330.46), END_AT, [('R_086', None, None), ('R_082', None, 10.0), ('R_076', None, None), ('R_008', None, None)]),
 ]
 
-STATS = [
-    (219.10, 228.14, 'إجمالي عدد المتطوعين والمتطوعات', 39684, '', 223.22),
-    (228.14, 235.54, 'عدد المسجّلين خلال عام ٢٠٢٦', 4271, '', 232.36),
-    (235.54, 247.96, 'المتطوعون والمتطوعات المشاركون تراكميًّا خلال العام', 30913, '', 244.78),
-    (247.96, 253.72, 'عدد الفرص التطوعية', 3049, 'فرصة', 250.70),
-    (253.72, 264.04, 'الساعات التطوعية', 240627, 'ساعة', 255.86),
-    (264.04, 270.64, 'عدد الفرق التطوعية', 5962, 'فريقًا', 266.78),
-    (270.64, 276.74, 'عدد البلاغات', 11421, 'بلاغًا', 272.34),
-    (276.74, 282.56, 'عدد المستفيدين', 50705, 'مستفيدًا', 278.82),
-    (282.56, 296.80, 'القيمة الاقتصادية للجهود التطوعية', 27672105, 'ريال', 285.94),
-]
 PERIOD = 'إحصاءات عام ٢٠٢٦ · فرع منطقة المدينة المنورة'
+STATS = [
+    (219.10, 228.14, 'إجمالي عدد المتطوعين والمتطوعات', 39684, '', 223.22, 'تراكمي لعام ٢٠٢٦ · فرع منطقة المدينة المنورة'),
+    (228.14, 235.54, 'عدد المسجّلين خلال عام ٢٠٢٦', 4271, '', 232.36, PERIOD),
+    (235.54, 247.96, 'المتطوعون والمتطوعات المشاركون تراكميًّا خلال العام', 30913, '', 244.78, PERIOD),
+    (247.96, 253.72, 'عدد الفرص التطوعية', 3049, 'فرصة', 250.70, PERIOD),
+    (253.72, 264.04, 'الساعات التطوعية', 240627, 'ساعة', 255.86, PERIOD),
+    (264.04, 270.64, 'عدد الفرق التطوعية', 5962, 'فريقًا', 266.78, PERIOD),
+    (270.64, 276.74, 'عدد البلاغات', 11421, 'بلاغًا', 272.34, PERIOD),
+    (276.74, 282.56, 'عدد المستفيدين', 50705, 'مستفيدًا', 278.82, PERIOD),
+    (282.56, 296.80, 'القيمة الاقتصادية للجهود التطوعية', 27672105, 'ريال', 285.94, PERIOD),
+]
 
 shots, used = [], []
 for s0, s1, clips in SECTIONS:
@@ -97,22 +97,42 @@ o.append(f'      <TitleCard name="Title" title="كُنّا هناك" sub="حصا
 o.append(f'      <PulseLine name="Pulse harvest" opacity={{1}} from={{{fr(v(215.10))}}} durationInFrames={{{fr(1.8)}}} />')
 o.append('      <Track name="Harvest">')
 # Each figure finishes counting as the narrator reaches it (or earlier), so it then holds for at least 3 s.
-for a, b, label, val, unit, spoken in STATS:
-    o.append(f'        <Stat name="{label}" label="{label}" value={{{val}}} unit="{unit}" period="{PERIOD}" countFrames={{{fr(min(spoken, b - 3.2) - a) - 6}}} from={{{fr(v(a))}}} durationInFrames={{{fr(v(b)) - fr(v(a))}}} />')
+for a, b, label, val, unit, spoken, period in STATS:
+    o.append(f'        <Stat name="{label}" label="{label}" value={{{val}}} unit="{unit}" period="{period}" countFrames={{{fr(min(spoken, b - 3.2) - a) - 6}}} from={{{fr(v(a))}}} durationInFrames={{{fr(v(b)) - fr(v(a))}}} />')
 o.append('      </Track>')
 o.append(f'      <PulseLine name="Pulse end" opacity={{0.55}} from={{{fr(END_AT - 0.6)}}} durationInFrames={{{fr(1.6)}}} />')
 o.append(f'      <EndCard name="End card" l1="كُنّا هناك" l2="حصاد التطوّع ٢٠٢٦" l3="هيئة الهلال الأحمر السعودي بمنطقة المدينة المنوّرة" from={{{fr(END_AT)}}} durationInFrames={{{fr(END) - fr(END_AT)}}} />')
 # Narration: everything up to the last line, a breath, then the last line alone.
 o.append(f'      <Audio name="Narration" src={{staticFile(\'vol/vo.mp3\')}} from={{{fr(VO_AT)}}} durationInFrames={{{fr(SPLIT)}}} volume={{1.15}} />')
 o.append(f'      <Audio name="Last line" src={{staticFile(\'vol/vo.mp3\')}} from={{{fr(LAST_AT)}}} trimBefore={{{fr(SPLIT)}}} durationInFrames={{{fr(VO_END - SPLIT) + 6}}} volume={{1.15}} />')
-# Score: low under the narration, ducked further for "واحدًا من أهلنا", opens for the harvest, fades at the du'a, gone before the last line.
-pts = [(0, 0), (1.5, 0), (5.0, 0.22), (v(96.0), 0.22), (v(96.56), 0.10), (v(101.2), 0.10), (v(102.5), 0.22), (v(105.0), 0.22),
-       (v(107.6), 0.28), (v(215.0), 0.28), (v(219.1), 0.34), (v(296.0), 0.34), (v(330.0), 0.30), (v(336.0), 0.14), (v(366.0), 0.06), (LAST_AT - 0.3, 0)]
-o.append(f"""      <Audio
-        name="Score"
-        src={{staticFile('vol/score.mp3')}}
-        volume={{(f) => interpolate(f, [{', '.join(str(fr(t)) for t, _ in pts)}], [{', '.join(str(x) for _, x in pts)}], {{extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}})}}
-      />""")
+# Music: the branch's track (nastelbom "Love Story", 251.6 s), laid in sections with 2 s crossfades to cover the film.
+# (film start, music in, music out): calm piano intro for the opening and the mosque, its build from the events on,
+# its break landing on «واخترنا أن نجعل للناس نصيبًا منه», the full second half for the harvest, then the intro's warmth
+# and the track's own ending, finished before the last line.
+MUSIC = [
+    (1.5, 0.0, 48.0),
+    (47.5, 2.0, 48.0),
+    (91.5, 30.0, 48.0),
+    (107.5, 48.0, 144.0),
+    (201.5, 146.0, 240.0),
+    (293.5, 58.0, 124.0),
+    (357.5, 238.0, 251.6),
+]
+XF = 2.0
+# Overall level: under the narration, lower for «واحدًا من أهلنا», a little wider for the harvest, fading at the du'a.
+LEVEL = [(0, 0.30), (5.0, 0.24), (v(96.0), 0.24), (v(96.56), 0.11), (v(101.2), 0.11), (v(102.5), 0.24), (v(105.0), 0.24),
+         (v(107.6), 0.28), (v(215.0), 0.28), (v(219.1), 0.34), (v(296.0), 0.34), (v(330.0), 0.30), (v(336.0), 0.14),
+         (v(360.0), 0.08), (LAST_AT - 0.4, 0.0)]
+lv_in = ', '.join(str(fr(t)) for t, _ in LEVEL)
+lv_out = ', '.join(str(x) for _, x in LEVEL)
+o.append(f"      {{/* music level shared by every section */}}")
+for i, (at, m0, m1) in enumerate(MUSIC):
+    length = m1 - m0
+    fin = 0 if i == 0 else fr(XF)
+    fout = fr(XF) if i < len(MUSIC) - 1 else fr(1.0)
+    o.append(f"      <Audio name=\"Music {i + 1}\" src={{staticFile('vol/music.mp3')}} from={{{fr(at)}}} trimBefore={{{fr(m0)}}} durationInFrames={{{fr(length)}}} "
+             f"volume={{(f) => interpolate(f, [0, {max(1, fin)}, {fr(length) - fout - 1}, {fr(length)}], [{0 if fin else 1}, 1, 1, 0], {{extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}}) * "
+             f"interpolate(f + {fr(at)}, [{lv_in}], [{lv_out}], {{extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}})}} />")
 # Natural sound: the mosque before the narration, and the next event leading in under the cut.
 CLAMP = "{extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}"
 o.append(f"      <Audio name=\"Mosque ambience\" src={{staticFile('vol/clips/V_017.mp4')}} durationInFrames={{{fr(7.0)}}} volume={{(f) => interpolate(f, [0, 10, {fr(4.2)}, {fr(7.0)}], [0, 0.9, 0.9, 0.12], {CLAMP})}} />")

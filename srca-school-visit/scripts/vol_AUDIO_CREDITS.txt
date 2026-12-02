@@ -1,7 +1,8 @@
-«كُنّا هناك | حصاد التطوّع ٢٠٢٦» — audio sources
+«كُنّا هناك | حصاد التطوّع ٢٠٢٦» — audio and font sources
 
-Narration: «كُنّا هناك» voice-over supplied by the branch (vo.mp3).
-Music: original score composed for this film with scripts/compose_vol.py (synthesized piano and strings).
-       No third-party music is used; no licence restrictions.
-Heartbeat: synthesized with scripts/make_heartbeat_soft.py. No third-party sound.
-Natural sound: from the branch's own rushes (V_017 mosque ambience, R_060 event lead-in).
+Narration: «كُنّا هناك» voice-over supplied by the branch.
+Music: "Love Story" by nastelbom, Pixabay (file nastelbom-love-story-606734.mp3), supplied by the branch.
+       Pixabay Content License: free to use, no attribution required. Track page: https://pixabay.com/music/ (search "nastelbom love story").
+Heartbeat: synthesized for this film with scripts/make_heartbeat_soft.py (no third-party sound).
+Natural sound: the branch's own rushes (V_017 mosque ambience, R_060 event lead-in).
+Font: Frutiger LT Arabic 55 Roman, supplied by the branch.
