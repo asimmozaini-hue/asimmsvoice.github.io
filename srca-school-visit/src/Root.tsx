@@ -11,10 +11,19 @@ import {HealthFilm} from './health/HealthFilm';
 import {ResponderPromo} from './resp/ResponderPromo';
 import {VolFilm} from './vol/VolFilm';
 import {StationCaption} from './StationCaption';
+import {NabdFilm, NABD_FRAMES} from './nabd/NabdFilm';
 
 // 71s of scenes minus six 15-frame transitions.
 export const RemotionRoot = () => (
   <>
+    <Composition
+      id="NabdAlMadina"
+      component={NabdFilm}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={NABD_FRAMES}
+    />
     <Composition
       id="SchoolVisit"
       component={SchoolVisit}
