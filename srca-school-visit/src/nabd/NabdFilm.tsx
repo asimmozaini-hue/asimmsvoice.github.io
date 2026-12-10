@@ -24,7 +24,7 @@ type SceneKey = string;
 const PLAN: [SceneKey, number][] = [
   ['intro', 4.62], ['idea', 3.44], ['cycle', 4.57], ['criteria', 4.58], ['points', 3.99], ['sector', 4.02], ['scope', 2.85],
   ['announce', 3.4],
-  ...RESULTS.flatMap((_, m): [SceneKey, number][] => [[`nabd${m}`, 6.4], [`tad${m}`, 6.4], [`sec4${m}`, 4.6], [`lead${m}`, 3.6]]),
+  ...RESULTS.flatMap((_, m): [SceneKey, number][] => [[`nabd${m}`, 6.4], [`tad${m}`, 6.4], [`lead${m}`, 3.6]]),
   ['december', 4.6], ['end', 1.8],
 ];
 const snap = (t: number) => BEATS.reduce((x, y) => (Math.abs(y - t) < Math.abs(x - t) ? y : x), BEATS[0]);
@@ -43,11 +43,14 @@ const OUTRO_SKIP = 27; // the clip opens with a black block for ~0.9s
 export const OUTRO_FRAMES = 181 - OUTRO_SKIP;
 export const NABD_FRAMES = MAIN_FRAMES + OUTRO_FRAMES;
 
-const Sfx: React.FC<{at: number; name: string; vol?: number}> = ({at, name, vol = 0.6}) => (
-  <Sequence from={Math.max(0, Math.round(at))} durationInFrames={60}>
-    <Audio src={staticFile(`nabd/sfx/${name}`)} volume={vol} />
-  </Sequence>
-);
+// Sound effects are switched off on request (music only); cues are kept for reference.
+const SFX_ON = false;
+const Sfx: React.FC<{at: number; name: string; vol?: number}> = ({at, name, vol = 0.6}) =>
+  SFX_ON ? (
+    <Sequence from={Math.max(0, Math.round(at))} durationInFrames={60}>
+      <Audio src={staticFile(`nabd/sfx/${name}`)} volume={vol} />
+    </Sequence>
+  ) : null;
 
 const Icon: React.FC<{name: string; size: number; color: string; style?: React.CSSProperties}> = ({name, size, color, style}) => (
   <div style={{width: size, height: size, color, ...style}} dangerouslySetInnerHTML={{__html: ICONS[name]}} />
@@ -445,7 +448,8 @@ const PodiumScene: React.FC<{title: string; kicker: string; icon: string; month:
 };
 
 const SECTOR_ORDER = ['أحد', 'السلام', 'المسجد النبوي', 'المركزية'];
-const Sectors4: React.FC<{month: string; list: {sector: string; name: string; pts: number}[]}> = ({month, list}) => (
+// Kept for a later version once the per-sector scoring is revised.
+export const Sectors4: React.FC<{month: string; list: {sector: string; name: string; pts: number}[]}> = ({month, list}) => (
   <AbsoluteFill>
     <NavyBg pattern="crescent" />
     {SECTOR_ORDER.map((_, i) => <Sfx key={i} at={14 + i * 12} name="pop.wav" vol={0.55} />)}
@@ -583,7 +587,7 @@ const Logo: React.FC = () => {
 
 export const NabdFilm: React.FC = () => {
   const f = useCurrentFrame();
-  const musicVol = interpolate(f, [0, 10, MAIN_FRAMES - 20, MAIN_FRAMES + 20], [0, 0.75, 0.75, 0], clamp);
+  const musicVol = interpolate(f, [0, 10, MAIN_FRAMES - 20, MAIN_FRAMES + 20], [0, 0.9, 0.9, 0], clamp);
   return (
     <AbsoluteFill style={{background: NAVY}}>
       <Audio src={staticFile('nabd/music.mp3')} volume={() => musicVol} />
@@ -599,7 +603,6 @@ export const NabdFilm: React.FC = () => {
         <React.Fragment key={r.month}>
           <Scene k={`nabd${m}`}><PodiumScene title="أبطال نبض المدينة" kicker="وسام الجودة.. لأبطال الميدان" icon="LuHeartPulse" month={r.month} list={r.nabd} /></Scene>
           <Scene k={`tad${m}`}><PodiumScene title="أبطال التدخل النوعي" kicker="تكريم الاستجابة الاستثنائية" icon="LuShieldCheck" month={r.month} list={r.tadakhul} /></Scene>
-          <Scene k={`sec4${m}`}><Sectors4 month={r.month} list={r.sectors} /></Scene>
           <Scene k={`lead${m}`}><LeaderScene month={r.month} sector={r.leader.sector} score={r.leader.score} /></Scene>
         </React.Fragment>
       ))}
