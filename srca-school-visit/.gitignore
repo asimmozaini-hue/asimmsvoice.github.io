@@ -30,3 +30,4 @@ public/resp
 public/vol
 public/nabd
 src/nabd/winners.ts
+src/nabd/fakhr.ts

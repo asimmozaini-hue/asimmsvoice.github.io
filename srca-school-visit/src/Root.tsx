@@ -12,10 +12,19 @@ import {ResponderPromo} from './resp/ResponderPromo';
 import {VolFilm} from './vol/VolFilm';
 import {StationCaption} from './StationCaption';
 import {NabdFilm, NABD_FRAMES} from './nabd/NabdFilm';
+import {FakhrFilm, FAKHR_FRAMES} from './nabd/FakhrFilm';
 
 // 71s of scenes minus six 15-frame transitions.
 export const RemotionRoot = () => (
   <>
+    <Composition
+      id="LahthatFakhr"
+      component={FakhrFilm}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={FAKHR_FRAMES}
+    />
     <Composition
       id="NabdAlMadina"
       component={NabdFilm}

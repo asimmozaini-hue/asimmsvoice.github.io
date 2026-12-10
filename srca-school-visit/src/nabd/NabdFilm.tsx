@@ -5,19 +5,19 @@ import {ICONS} from './icons';
 import {RESULTS, Winner} from './winners';
 import {BEATS} from './beats';
 
-const AR = 'FrutigerAR';
+export const AR = 'FrutigerAR';
 loadFont({family: AR, url: staticFile('vol/frutiger.ttf'), weight: '400'});
 
 export const NAVY = '#0E1232';
-const NAVY2 = '#1A2150';
-const RED = '#CE2E26';
-const RED_L = '#E8574F';
-const GREEN = '#5DB56A';
-const YELLOW = '#F1B944';
-const MUTE = '#B9C0DE';
-const FPS = 30;
-const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const ease = Easing.bezier(0.16, 1, 0.3, 1);
+export const NAVY2 = '#1A2150';
+export const RED = '#CE2E26';
+export const RED_L = '#E8574F';
+export const GREEN = '#5DB56A';
+export const YELLOW = '#F1B944';
+export const MUTE = '#B9C0DE';
+export const FPS = 30;
+export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+export const ease = Easing.bezier(0.16, 1, 0.3, 1);
 
 // Scene plan: target seconds per scene; each boundary snaps to the nearest music beat.
 type SceneKey = string;
@@ -52,7 +52,7 @@ const Sfx: React.FC<{at: number; name: string; vol?: number}> = ({at, name, vol 
     </Sequence>
   ) : null;
 
-const Icon: React.FC<{name: string; size: number; color: string; style?: React.CSSProperties}> = ({name, size, color, style}) => (
+export const Icon: React.FC<{name: string; size: number; color: string; style?: React.CSSProperties}> = ({name, size, color, style}) => (
   <div style={{width: size, height: size, color, ...style}} dangerouslySetInnerHTML={{__html: ICONS[name]}} />
 );
 
@@ -61,24 +61,24 @@ const useIn = (delay: number, dur = 18) => {
   return interpolate(f - delay, [0, dur], [0, 1], {...clamp, easing: ease});
 };
 
-const Rise: React.FC<{delay?: number; dist?: number; children: React.ReactNode; style?: React.CSSProperties}> = ({delay = 0, dist = 60, children, style}) => {
+export const Rise: React.FC<{delay?: number; dist?: number; children: React.ReactNode; style?: React.CSSProperties}> = ({delay = 0, dist = 60, children, style}) => {
   const p = useIn(delay);
   return <div style={{opacity: p, transform: `translateY(${(1 - p) * dist}px)`, ...style}}>{children}</div>;
 };
 
-const Pop: React.FC<{delay?: number; children: React.ReactNode; style?: React.CSSProperties}> = ({delay = 0, children, style}) => {
+export const Pop: React.FC<{delay?: number; children: React.ReactNode; style?: React.CSSProperties}> = ({delay = 0, children, style}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const s = spring({frame: f - delay, fps, config: {damping: 11, stiffness: 140}});
   return <div style={{transform: `scale(${s})`, opacity: Math.min(1, s * 1.5), ...style}}>{children}</div>;
 };
 
-const Text: React.FC<{size: number; color?: string; weight?: number; children: React.ReactNode; style?: React.CSSProperties}> = ({size, color = '#fff', weight = 700, children, style}) => (
+export const Text: React.FC<{size: number; color?: string; weight?: number; children: React.ReactNode; style?: React.CSSProperties}> = ({size, color = '#fff', weight = 700, children, style}) => (
   <div dir="rtl" lang="ar" style={{fontFamily: AR, fontSize: size, color, fontWeight: weight, lineHeight: 1.3, textAlign: 'center', ...style}}>{children}</div>
 );
 
 // Navy brand background with drifting crescent pattern.
-const NavyBg: React.FC<{pattern?: 'crescent' | 'lines'; glow?: string}> = ({pattern = 'lines', glow = RED}) => {
+export const NavyBg: React.FC<{pattern?: 'crescent' | 'lines'; glow?: string}> = ({pattern = 'lines', glow = RED}) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: NAVY, overflow: 'hidden'}}>
@@ -91,7 +91,7 @@ const NavyBg: React.FC<{pattern?: 'crescent' | 'lines'; glow?: string}> = ({patt
 };
 
 // Photo with Ken Burns and the brand navy gradient.
-const Photo: React.FC<{src: string; pos?: string; from?: number; to?: number; shade?: number}> = ({src, pos = '50% 50%', from = 1.08, to = 1.2, shade = 0.55}) => {
+export const Photo: React.FC<{src: string; pos?: string; from?: number; to?: number; shade?: number}> = ({src, pos = '50% 50%', from = 1.08, to = 1.2, shade = 0.55}) => {
   const f = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const s = interpolate(f, [0, durationInFrames], [from, to]);
@@ -104,7 +104,7 @@ const Photo: React.FC<{src: string; pos?: string; from?: number; to?: number; sh
 };
 
 // ECG trace that draws itself.
-const Ecg: React.FC<{y: number; delay?: number; dur?: number; color?: string; width?: number; opacity?: number}> = ({y, delay = 0, dur = 40, color = RED, width = 8, opacity = 1}) => {
+export const Ecg: React.FC<{y: number; delay?: number; dur?: number; color?: string; width?: number; opacity?: number}> = ({y, delay = 0, dur = 40, color = RED, width = 8, opacity = 1}) => {
   const f = useCurrentFrame();
   const p = interpolate(f - delay, [0, dur], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
   const d = 'M0 100 L300 100 L340 100 L370 40 L400 160 L430 10 L465 190 L500 100 L560 100 L590 80 L620 100 L1080 100';
@@ -116,7 +116,7 @@ const Ecg: React.FC<{y: number; delay?: number; dur?: number; color?: string; wi
   );
 };
 
-const Sweep: React.FC = () => {
+export const Sweep: React.FC = () => {
   // Slanted red + yellow bars that wipe across at each cut (brand slash motif).
   const f = useCurrentFrame();
   const x = interpolate(f, [0, 12], [-1700, 1500], {...clamp, easing: Easing.inOut(Easing.cubic)});
@@ -128,7 +128,7 @@ const Sweep: React.FC = () => {
   );
 };
 
-const Kicker: React.FC<{children: React.ReactNode; delay?: number; color?: string}> = ({children, delay = 0, color = GREEN}) => (
+export const Kicker: React.FC<{children: React.ReactNode; delay?: number; color?: string}> = ({children, delay = 0, color = GREEN}) => (
   <Rise delay={delay} dist={30}>
     <Text size={44} color={color} weight={700}>{children}</Text>
   </Rise>
