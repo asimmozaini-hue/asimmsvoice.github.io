@@ -29,3 +29,4 @@ public/resp
 # Volunteering film sources stay local
 public/vol
 public/nabd
+src/nabd/winners.ts

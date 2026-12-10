@@ -2,7 +2,8 @@ import React from 'react';
 import {AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {loadFont} from '@remotion/fonts';
 import {ICONS} from './icons';
-import {WINNERS} from './winners';
+import {RESULTS, Winner} from './winners';
+import {BEATS} from './beats';
 
 const AR = 'FrutigerAR';
 loadFont({family: AR, url: staticFile('vol/frutiger.ttf'), weight: '400'});
@@ -18,13 +19,35 @@ const FPS = 30;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ease = Easing.bezier(0.16, 1, 0.3, 1);
 
-// Scene boundaries snapped to the music's beats (seconds).
-const B = [0, 4.62, 8.06, 12.63, 17.21, 21.2, 25.22, 28.07, 37.22, 41.77, 43.49];
-const F = B.map((s) => Math.round(s * FPS));
-export const MAIN_FRAMES = F[F.length - 1];
+// Scene plan: target seconds per scene; each boundary snaps to the nearest music beat.
+type SceneKey = string;
+const PLAN: [SceneKey, number][] = [
+  ['intro', 4.62], ['idea', 3.44], ['cycle', 4.57], ['criteria', 4.58], ['points', 3.99], ['sector', 4.02], ['scope', 2.85],
+  ['announce', 3.4],
+  ...RESULTS.flatMap((_, m): [SceneKey, number][] => [[`nabd${m}`, 6.4], [`tad${m}`, 6.4], [`sec4${m}`, 4.6], [`lead${m}`, 3.6]]),
+  ['december', 4.6], ['end', 1.8],
+];
+const snap = (t: number) => BEATS.reduce((x, y) => (Math.abs(y - t) < Math.abs(x - t) ? y : x), BEATS[0]);
+const STARTS: Record<SceneKey, [number, number]> = {};
+{
+  let t = 0;
+  for (const [k, d] of PLAN) {
+    const end = snap(t + d);
+    STARTS[k] = [Math.round(t * FPS), Math.round(end * FPS)];
+    t = end;
+  }
+}
+const F = [0, STARTS.idea[0]];
+export const MAIN_FRAMES = STARTS.end[1];
 const OUTRO_SKIP = 27; // the clip opens with a black block for ~0.9s
 export const OUTRO_FRAMES = 181 - OUTRO_SKIP;
 export const NABD_FRAMES = MAIN_FRAMES + OUTRO_FRAMES;
+
+const Sfx: React.FC<{at: number; name: string; vol?: number}> = ({at, name, vol = 0.6}) => (
+  <Sequence from={Math.max(0, Math.round(at))} durationInFrames={60}>
+    <Audio src={staticFile(`nabd/sfx/${name}`)} volume={vol} />
+  </Sequence>
+);
 
 const Icon: React.FC<{name: string; size: number; color: string; style?: React.CSSProperties}> = ({name, size, color, style}) => (
   <div style={{width: size, height: size, color, ...style}} dangerouslySetInnerHTML={{__html: ICONS[name]}} />
@@ -120,6 +143,9 @@ const S1Intro: React.FC = () => {
         <Img src={staticFile('nabd/seal.png')} style={{width: 300}} />
       </Pop>
       <Ecg y={860} delay={8} dur={34} />
+      <Sfx at={2} name="pop.wav" vol={0.5} />
+      <Sfx at={10} name="heartbeat.mp3" vol={0.9} />
+      <Sfx at={24} name="impact.wav" vol={0.55} />
       <div style={{position: 'absolute', top: 960, left: 0, right: 0, transform: `scale(${beat})`}}>
         <Rise delay={24}><Text size={190} weight={700}>نبض <span style={{color: RED_L}}>المدينة</span></Text></Rise>
       </div>
@@ -137,6 +163,7 @@ const S1Intro: React.FC = () => {
 const S2Idea: React.FC = () => (
   <AbsoluteFill>
     <Photo src="nabd/p1.jpg" pos="38% 50%" />
+    <Sfx at={4} name="pop.wav" vol={0.45} />
     <div style={{position: 'absolute', top: 1060, left: 70, right: 70}}>
       <Rise delay={4}><Icon name="LuHeartPulse" size={120} color={RED_L} style={{margin: '0 auto 30px'}} /></Rise>
       <Rise delay={8}><Text size={78}>برنامج لرفع جودة</Text></Rise>
@@ -161,6 +188,7 @@ const S3Cycle: React.FC = () => {
         <Rise><Text size={84} color={YELLOW}>من الرصد إلى التقييم</Text></Rise>
         <Kicker delay={6}>دورة عمل موحدة.. نتائج شهرية وتراكمية</Kicker>
       </div>
+      {STEPS.map((_, i) => <Sfx key={i} at={14 + i * 16} name="pop.wav" vol={0.5} />)}
       {STEPS.map(([ic, label], i) => {
         const d = 14 + i * 16;
         const y = 640 + i * 290;
@@ -202,6 +230,7 @@ const S4Criteria: React.FC = () => (
       <Rise><Text size={80} color={YELLOW}>معايير قياس الأداء</Text></Rise>
       <Kicker delay={6}>أربعة محاور وفق نموذج الرصد المعتمد</Kicker>
     </div>
+    {CRIT.map((_, i) => <Sfx key={i} at={12 + i * 9} name="pop.wav" vol={0.5} />)}
     {CRIT.map(([ic, t, s], i) => {
       const col = i % 2, row = Math.floor(i / 2);
       return (
@@ -219,10 +248,10 @@ const S4Criteria: React.FC = () => (
   </AbsoluteFill>
 );
 
-const Count: React.FC<{to: number; delay: number; dur?: number}> = ({to, delay, dur = 24}) => {
+const Count: React.FC<{to: number; delay: number; dur?: number; dec?: number}> = ({to, delay, dur = 24, dec = 0}) => {
   const f = useCurrentFrame();
-  const v = Math.round(interpolate(f - delay, [0, dur], [0, to], {...clamp, easing: Easing.out(Easing.cubic)}));
-  return <>{v}</>;
+  const v = interpolate(f - delay, [0, dur], [0, to], {...clamp, easing: Easing.out(Easing.cubic)});
+  return <>{v.toFixed(dec)}</>;
 };
 
 const S5Points: React.FC = () => {
@@ -233,6 +262,9 @@ const S5Points: React.FC = () => {
     <AbsoluteFill>
       <NavyBg glow={YELLOW} />
       <div style={{position: 'absolute', top: 210, left: 0, right: 0}}>
+        <Sfx at={10} name="pop.wav" vol={0.5} />
+        <Sfx at={24} name="pop.wav" vol={0.5} />
+        <Sfx at={68} name="chime.wav" vol={0.45} />
         <Rise><Text size={84} color={YELLOW}>التقييم الفردي</Text></Rise>
         <Kicker delay={6}>كل مسعف يجمع نقاطه من كل بلاغ</Kicker>
       </div>
@@ -272,6 +304,7 @@ const S6Sector: React.FC = () => {
         <Rise><Text size={84} color={YELLOW}>التميز القطاعي</Text></Rise>
         <Kicker delay={6}>تقييم جودة الأداء.. لا حجم البلاغات وحده</Kicker>
       </div>
+      {SECTOR.map((_, i) => <Sfx key={i} at={12 + i * 10} name="pop.wav" vol={0.45} />)}
       {SECTOR.map(([v, t, ic, col], i) => {
         const d = 12 + i * 10;
         const w = interpolate(f - d, [0, 26], [0, v / 60], {...clamp, easing: ease});
@@ -304,6 +337,8 @@ const S7Scope: React.FC = () => (
     <div style={{position: 'absolute', top: 260, left: 0, right: 0}}>
       <Rise><Text size={84} color={YELLOW}>القطاعات المشاركة</Text></Rise>
     </div>
+    {SECTORS.map((_, i) => <Sfx key={i} at={6 + i * 5} name="pop.wav" vol={0.45} />)}
+    <Sfx at={30} name="sparkle.wav" vol={0.4} />
     {SECTORS.map((s, i) => (
       <Pop key={s} delay={6 + i * 5} style={{position: 'absolute', left: 120 + (i % 2) * 440, top: 520 + Math.floor(i / 2) * 330, width: 400}}>
         <div style={{height: 280, borderRadius: 36, background: NAVY2, border: `3px solid ${RED}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16}}>
@@ -326,38 +361,156 @@ const S7Scope: React.FC = () => (
   </AbsoluteFill>
 );
 
-const PODIUM = [
-  {rank: 2, h: 300, x: 60, col: '#C9CEDF'},
-  {rank: 1, h: 400, x: 380, col: YELLOW},
-  {rank: 3, h: 230, x: 700, col: '#D68A4B'},
-];
-const WinnersMonth: React.FC<{month: string; names: string[]}> = ({month, names}) => {
+const MonthBadge: React.FC<{month: string; delay?: number}> = ({month, delay = 4}) => (
+  <Pop delay={delay} style={{display: 'flex', justifyContent: 'center', marginTop: 18}}>
+    <div style={{background: RED, padding: '10px 46px', borderRadius: 14, boxShadow: `0 10px 30px ${RED}55`}}>
+      <Text size={48}>{month} 2026</Text>
+    </div>
+  </Pop>
+);
+
+const S8Announce: React.FC = () => {
   const f = useCurrentFrame();
+  const glow = 0.6 + 0.4 * Math.sin(f / 5);
+  return (
+    <AbsoluteFill>
+      <NavyBg pattern="crescent" glow={YELLOW} />
+      <Sfx at={0} name="riser.wav" vol={0.5} />
+      <Sfx at={44} name="impact.wav" vol={0.8} />
+      <Sfx at={46} name="sparkle.wav" vol={0.45} />
+      <div style={{position: 'absolute', top: 560, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+        <Pop delay={40}><Icon name="LuTrophy" size={260} color={YELLOW} style={{filter: `drop-shadow(0 0 ${40 * glow}px ${YELLOW})`}} /></Pop>
+        <Rise delay={8} style={{marginTop: 40}}><Text size={60} color={GREEN}>وحان الوقت..</Text></Rise>
+        <Rise delay={44}><Text size={124} color={YELLOW}>إعلان الأبطال</Text></Rise>
+        <Rise delay={54}><Text size={46} weight={400}>سبتمبر · أكتوبر · نوفمبر 2026</Text></Rise>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Podium reveal: 3rd, then 2nd, then 1st with a build-up.
+const COLS = [
+  {rank: 2, h: 250, x: 720, col: '#C9CEDF', at: 46},
+  {rank: 1, h: 340, x: 375, col: YELLOW, at: 92},
+  {rank: 3, h: 180, x: 30, col: '#D68A4B', at: 14},
+];
+const PodiumScene: React.FC<{title: string; kicker: string; icon: string; month: string; list: Winner[]}> = ({title, kicker, icon, month, list}) => {
+  const f = useCurrentFrame();
+  const BASE = 1560;
   return (
     <AbsoluteFill>
       <NavyBg glow={YELLOW} />
-      <div style={{position: 'absolute', top: 200, left: 0, right: 0}}>
-        <Rise dist={30}><Text size={46} color={GREEN}>أبطال نبض المدينة</Text></Rise>
-        <Pop delay={3}><Text size={120} color={YELLOW}>شهر {month}</Text></Pop>
+      <Sfx at={2} name="pop.wav" vol={0.4} />
+      <Sfx at={14} name="pop.wav" vol={0.55} />
+      <Sfx at={46} name="pop.wav" vol={0.6} />
+      <Sfx at={62} name="riser.wav" vol={0.45} />
+      <Sfx at={92} name="impact.wav" vol={0.8} />
+      <Sfx at={95} name="sparkle.wav" vol={0.5} />
+      <Sfx at={118} name="chime.wav" vol={0.35} />
+      <div style={{position: 'absolute', top: 190, left: 0, right: 0}}>
+        <Pop><Icon name={icon} size={96} color={YELLOW} style={{margin: '0 auto 6px'}} /></Pop>
+        <Rise dist={30}><Text size={40} color={GREEN}>{kicker}</Text></Rise>
+        <Rise delay={2}><Text size={96} color={YELLOW}>{title}</Text></Rise>
+        <MonthBadge month={month} />
       </div>
-      {PODIUM.map((p, i) => {
-        const d = 8 + (p.rank === 1 ? 14 : p.rank === 2 ? 7 : 0);
-        const h = interpolate(f - d, [0, 16], [0, p.h], {...clamp, easing: ease});
+      {COLS.map((c) => {
+        const w = list[c.rank - 1];
+        const h = interpolate(f - c.at, [0, 14], [0, c.h], {...clamp, easing: ease});
+        const first = c.rank === 1;
         return (
-          <React.Fragment key={p.rank}>
-            <div style={{position: 'absolute', left: p.x, width: 320, bottom: 300, height: h, background: `linear-gradient(180deg, ${p.col} 0%, ${p.col}55 100%)`, borderRadius: '24px 24px 0 0', display: 'flex', justifyContent: 'center', paddingTop: 20}}>
-              <span style={{fontFamily: AR, fontSize: 120, fontWeight: 700, color: NAVY, opacity: h / p.h}}>{p.rank}</span>
+          <React.Fragment key={c.rank}>
+            <div style={{position: 'absolute', left: c.x, width: 330, top: BASE - h, height: h, background: `linear-gradient(180deg, ${c.col} 0%, ${c.col}44 100%)`, borderRadius: '22px 22px 0 0', display: 'flex', justifyContent: 'center', paddingTop: 14, boxShadow: first ? `0 0 ${50 + 15 * Math.sin(f / 5)}px ${YELLOW}66` : 'none'}}>
+              <span style={{fontFamily: AR, fontSize: first ? 130 : 104, fontWeight: 700, color: NAVY, opacity: h / c.h}}>{c.rank}</span>
             </div>
-            <Pop delay={d + 12} style={{position: 'absolute', left: p.x - 10, width: 340, bottom: 300 + p.h + 26}}>
-              <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                <Icon name={p.rank === 1 ? 'LuCrown' : 'LuMedal'} size={p.rank === 1 ? 100 : 76} color={p.col} />
-                <Text size={p.rank === 1 ? 48 : 40} style={{marginTop: 8}}>{names[p.rank - 1]}</Text>
+            <Pop delay={c.at + 8} style={{position: 'absolute', left: c.x - 5, width: 340, top: BASE - c.h - (first ? 560 : 500)}}>
+              <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', height: first ? 540 : 480, justifyContent: 'flex-end'}}>
+                <Icon name={first ? 'LuCrown' : 'LuMedal'} size={first ? 120 : 84} color={c.col} style={{filter: first ? `drop-shadow(0 0 20px ${YELLOW})` : undefined}} />
+                <Text size={first ? 52 : 42} style={{marginTop: 10, lineHeight: 1.25}}>{w.name}</Text>
+                <Text size={first ? 32 : 28} color={MUTE} weight={400} style={{marginTop: 6}}>قطاع {w.sector}</Text>
+                <div style={{fontFamily: AR, fontSize: first ? 104 : 80, fontWeight: 700, color: c.col, lineHeight: 1.1, marginTop: 6}}>
+                  <Count to={w.pts} delay={c.at + 8} dur={first ? 34 : 22} />
+                </div>
+                <Text size={26} color={MUTE} weight={400}>نقطة</Text>
               </div>
             </Pop>
           </React.Fragment>
         );
       })}
-      <div style={{position: 'absolute', bottom: 300, left: 40, right: 40, height: 6, background: YELLOW, borderRadius: 3}} />
+      <div style={{position: 'absolute', top: BASE, left: 30, right: 30, height: 6, background: YELLOW, borderRadius: 3}} />
+      <div style={{position: 'absolute', top: BASE + 60, left: 0, right: 0}}>
+        <Rise delay={120}><Text size={40} color={YELLOW} weight={400}>مبارك لأبطالنا.. تميزكم فخر المدينة</Text></Rise>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const SECTOR_ORDER = ['أحد', 'السلام', 'المسجد النبوي', 'المركزية'];
+const Sectors4: React.FC<{month: string; list: {sector: string; name: string; pts: number}[]}> = ({month, list}) => (
+  <AbsoluteFill>
+    <NavyBg pattern="crescent" />
+    {SECTOR_ORDER.map((_, i) => <Sfx key={i} at={14 + i * 12} name="pop.wav" vol={0.55} />)}
+    <Sfx at={64} name="chime.wav" vol={0.35} />
+    <div style={{position: 'absolute', top: 210, left: 0, right: 0}}>
+      <Rise dist={30}><Text size={40} color={GREEN}>أربعة ميادين.. راية تميز واحدة</Text></Rise>
+      <Rise delay={2}><Text size={96} color={YELLOW}>أبطال القطاعات</Text></Rise>
+      <MonthBadge month={month} />
+    </div>
+    {SECTOR_ORDER.map((sec, i) => {
+      const w = list.find((x) => x.sector === sec)!;
+      const col = i % 2, row = Math.floor(i / 2);
+      return (
+        <Pop key={sec} delay={14 + i * 12} style={{position: 'absolute', right: 50 + col * 500, top: 640 + row * 560, width: 480}}>
+          <div style={{height: 520, borderRadius: 36, overflow: 'hidden', background: 'rgba(26,33,80,0.92)', border: '2px solid #3B4A82', boxShadow: '0 20px 60px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column'}}>
+            <div dir="rtl" style={{background: `linear-gradient(270deg, ${RED} 0%, #6B1A1F 100%)`, padding: '22px 30px', display: 'flex', alignItems: 'center', gap: 16}}>
+              <Icon name="LuMapPin" size={52} color="#fff" />
+              <span style={{fontFamily: AR, fontSize: 50, fontWeight: 700, color: '#fff'}}>{sec}</span>
+            </div>
+            <div style={{flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 24px'}}>
+              <Icon name="LuAward" size={80} color={YELLOW} />
+              <Text size={44} style={{marginTop: 12, lineHeight: 1.25}}>{w.name}</Text>
+              <div style={{fontFamily: AR, fontSize: 84, fontWeight: 700, color: YELLOW, lineHeight: 1.15, marginTop: 8}}>
+                <Count to={w.pts} delay={14 + i * 12} dur={22} />
+              </div>
+              <Text size={26} color={MUTE} weight={400}>نقطة</Text>
+            </div>
+          </div>
+        </Pop>
+      );
+    })}
+  </AbsoluteFill>
+);
+
+const LeaderScene: React.FC<{month: string; sector: string; score: number}> = ({month, sector, score}) => {
+  const f = useCurrentFrame();
+  const R = 250, C = 2 * Math.PI * R;
+  const ring = interpolate(f - 30, [0, 34], [0, score / 100], {...clamp, easing: ease});
+  return (
+    <AbsoluteFill>
+      <Photo src="nabd/p4.jpg" pos="50% 50%" shade={0.95} />
+      <AbsoluteFill style={{background: 'rgba(14,18,50,0.7)'}} />
+      <Sfx at={8} name="whoosh.wav" vol={0.4} />
+      <Sfx at={22} name="impact.wav" vol={0.7} />
+      <Sfx at={24} name="sparkle.wav" vol={0.45} />
+      <Sfx at={64} name="chime.wav" vol={0.4} />
+      <div style={{position: 'absolute', top: 230, left: 0, right: 0}}>
+        <Rise dist={30}><Text size={46} color={GREEN}>القطاع المتصدر في التميز</Text></Rise>
+        <MonthBadge month={month} delay={2} />
+      </div>
+      <div style={{position: 'absolute', top: 560, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+        <Pop delay={20}><Icon name="LuShieldCheck" size={150} color={YELLOW} style={{filter: `drop-shadow(0 0 30px ${YELLOW})`}} /></Pop>
+        <Pop delay={22}><Text size={140} color="#fff" style={{marginTop: 16}}>{sector}</Text></Pop>
+      </div>
+      <div style={{position: 'absolute', left: 540 - R - 30, top: 1030, width: 2 * R + 60, height: 2 * R + 60}}>
+        <svg width={2 * R + 60} height={2 * R + 60}>
+          <circle cx={R + 30} cy={R + 30} r={R} fill="none" stroke="#2A3368" strokeWidth={30} />
+          <circle cx={R + 30} cy={R + 30} r={R} fill="none" stroke={RED} strokeWidth={30} strokeLinecap="round"
+            strokeDasharray={C} strokeDashoffset={C * (1 - ring)} transform={`rotate(-90 ${R + 30} ${R + 30})`} style={{filter: `drop-shadow(0 0 16px ${RED})`}} />
+        </svg>
+        <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
+          <div style={{fontFamily: AR, fontSize: 170, fontWeight: 700, color: YELLOW, lineHeight: 1}}><Count to={score} delay={30} dur={34} dec={1} /></div>
+          <Text size={40} weight={400}>من 100 نقطة</Text>
+        </div>
+      </div>
     </AbsoluteFill>
   );
 };
@@ -375,6 +528,10 @@ const S9December: React.FC = () => {
         <Rise delay={12}><Text size={50} weight={400}>تُجمع نقاط جميع الأشهر</Text></Rise>
       </div>
       <div dir="rtl" style={{position: 'absolute', top: 820, left: 60, right: 60, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 18}}>
+        {MONTHS.map((_, i) => <Sfx key={i} at={18 + i * 6} name="pop.wav" vol={0.5} />)}
+        <Sfx at={30} name="riser.wav" vol={0.45} />
+        <Sfx at={46} name="impact.wav" vol={0.7} />
+        <Sfx at={48} name="sparkle.wav" vol={0.4} />
         {MONTHS.map((m, i) => (
           <React.Fragment key={m}>
             <Pop delay={18 + i * 6}>
@@ -400,6 +557,7 @@ const S10End: React.FC = () => (
   <AbsoluteFill>
     <NavyBg pattern="crescent" />
     <Ecg y={760} dur={20} />
+    <Sfx at={0} name="heartbeat.mp3" vol={0.8} />
     <div style={{position: 'absolute', top: 860, left: 0, right: 0}}>
       <Pop><Text size={150}>نبض <span style={{color: RED_L}}>المدينة</span></Text></Pop>
       <Rise delay={8}><Text size={52} color={YELLOW}>رصد · تحليل · تطوير</Text></Rise>
@@ -407,12 +565,16 @@ const S10End: React.FC = () => (
   </AbsoluteFill>
 );
 
-const Seq: React.FC<{i: number; children: React.ReactNode; sweep?: boolean}> = ({i, children, sweep = true}) => (
-  <Sequence from={F[i]} durationInFrames={F[i + 1] - F[i]}>
-    {children}
-    {sweep && i > 0 ? <Sequence durationInFrames={12}><Sweep /></Sequence> : null}
-  </Sequence>
-);
+const Scene: React.FC<{k: SceneKey; children: React.ReactNode}> = ({k, children}) => {
+  const [a, b] = STARTS[k];
+  return (
+    <Sequence from={a} durationInFrames={b - a}>
+      {children}
+      {a > 0 ? <Sequence durationInFrames={12}><Sweep /></Sequence> : null}
+      {a > 0 ? <Sfx at={0} name="whoosh.wav" vol={0.35} /> : null}
+    </Sequence>
+  );
+};
 
 const Logo: React.FC = () => {
   const f = useCurrentFrame();
@@ -420,31 +582,34 @@ const Logo: React.FC = () => {
 };
 
 export const NabdFilm: React.FC = () => {
-  const wf = Math.round((F[8] - F[7]) / 3);
   const f = useCurrentFrame();
-  const musicVol = interpolate(f, [0, 10, MAIN_FRAMES - 20, MAIN_FRAMES + 20], [0, 0.9, 0.9, 0], clamp);
+  const musicVol = interpolate(f, [0, 10, MAIN_FRAMES - 20, MAIN_FRAMES + 20], [0, 0.75, 0.75, 0], clamp);
   return (
     <AbsoluteFill style={{background: NAVY}}>
       <Audio src={staticFile('nabd/music.mp3')} volume={() => musicVol} />
-      <Seq i={0}><S1Intro /></Seq>
-      <Seq i={1}><S2Idea /></Seq>
-      <Seq i={2}><S3Cycle /></Seq>
-      <Seq i={3}><S4Criteria /></Seq>
-      <Seq i={4}><S5Points /></Seq>
-      <Seq i={5}><S6Sector /></Seq>
-      <Seq i={6}><S7Scope /></Seq>
-      {WINNERS.map((w, k) => (
-        <Sequence key={w.month} from={F[7] + k * wf} durationInFrames={k === 2 ? F[8] - F[7] - 2 * wf : wf}>
-          <WinnersMonth month={w.month} names={w.names} />
-          <Sequence durationInFrames={12}><Sweep /></Sequence>
-        </Sequence>
+      <Scene k="intro"><S1Intro /></Scene>
+      <Scene k="idea"><S2Idea /></Scene>
+      <Scene k="cycle"><S3Cycle /></Scene>
+      <Scene k="criteria"><S4Criteria /></Scene>
+      <Scene k="points"><S5Points /></Scene>
+      <Scene k="sector"><S6Sector /></Scene>
+      <Scene k="scope"><S7Scope /></Scene>
+      <Scene k="announce"><S8Announce /></Scene>
+      {RESULTS.map((r, m) => (
+        <React.Fragment key={r.month}>
+          <Scene k={`nabd${m}`}><PodiumScene title="أبطال نبض المدينة" kicker="وسام الجودة.. لأبطال الميدان" icon="LuHeartPulse" month={r.month} list={r.nabd} /></Scene>
+          <Scene k={`tad${m}`}><PodiumScene title="أبطال التدخل النوعي" kicker="تكريم الاستجابة الاستثنائية" icon="LuShieldCheck" month={r.month} list={r.tadakhul} /></Scene>
+          <Scene k={`sec4${m}`}><Sectors4 month={r.month} list={r.sectors} /></Scene>
+          <Scene k={`lead${m}`}><LeaderScene month={r.month} sector={r.leader.sector} score={r.leader.score} /></Scene>
+        </React.Fragment>
       ))}
-      <Seq i={8}><S9December /></Seq>
-      <Seq i={9}><S10End /></Seq>
-      <Sequence from={0} durationInFrames={F[9]}><Logo /></Sequence>
+      <Scene k="december"><S9December /></Scene>
+      <Scene k="end"><S10End /></Scene>
+      <Sequence from={0} durationInFrames={STARTS.end[0]}><Logo /></Sequence>
       <Sequence from={MAIN_FRAMES} durationInFrames={OUTRO_FRAMES}>
         <OffthreadVideo src={staticFile('nabd/outro.mp4')} trimBefore={OUTRO_SKIP} style={{width: '100%', height: '100%'}} />
         <Sequence durationInFrames={12}><Sweep /></Sequence>
+        <Sfx at={0} name="whoosh.wav" vol={0.35} />
       </Sequence>
     </AbsoluteFill>
   );
